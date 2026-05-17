@@ -1,0 +1,5 @@
+mysql_data/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.env

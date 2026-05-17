@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админ — мэдээ удирдах</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">Админ самбар</div>
+      <nav class="nav-links">
+        <a href="index.html">Сайт руу</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Мэдээ удирдах 2</h1>
+      <div id="admin-msg"></div>
+      <form id="post-form">
+        <input type="hidden" id="edit-id" name="edit-id" value="" />
+        <div class="form-group">
+          <label for="title">Гарчиг</label>
+          <input type="text" id="title" name="title" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="title-label">Гарчигын шошго (titleLabel)</label>
+          <input type="text" id="title-label" name="title_label" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="text-label">Текстийн шошго (textLabel)</label>
+          <input type="text" id="text-label" name="text_label" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="youtube-urls">YouTube холбоосууд (мөр бүрт нэг URL)</label>
+          <textarea id="youtube-urls" name="youtube_urls" rows="3"></textarea>
+          <p id="youtube-urls-hint" class="field-hint" aria-live="polite"></p>
+        </div>
+        <div class="form-group">
+          <label for="images">Зургууд (base64 болгон хадгална)</label>
+          <input type="file" id="images" name="images" accept="image/*" multiple />
+          <div id="image-preview" class="image-preview" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="body">Агуулга</label>
+          <textarea id="body" name="body" required></textarea>
+        </div>
+        <div class="admin-toolbar">
+          <button type="submit">Хадгалах</button>
+          <button type="button" id="cancel-edit" class="secondary">Шинээр бичих</button>
+        </div>
+      </form>
+      <h2>Бүх мэдээ</h2>
+      <table class="data">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Гарчиг</th>
+            <th>Үйлдэл</th>
+          </tr>
+        </thead>
+        <tbody id="posts-body"></tbody>
+      </table>
+    </main>
+    <script src="js/api.js?v=20260421"></script>
+    <script src="js/admin.js?v=20260421"></script>
+  </body>
+</html>
