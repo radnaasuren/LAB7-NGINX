@@ -1,4 +1,4 @@
-from sqlalchemy.sql import text
+from sqlalchemy import func
 
 from extensions import db
 
@@ -14,7 +14,7 @@ class User(db.Model):
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,
-        server_default=text("CURRENT_TIMESTAMP(6)"),
+        server_default=func.now(),
     )
 
     posts = db.relationship("Post", backref="author", lazy=True)

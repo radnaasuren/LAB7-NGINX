@@ -7,6 +7,7 @@ load_dotenv()
 from flask import Flask
 from flask_cors import CORS
 
+from bootstrap import bootstrap_database
 from config import Config
 from extensions import db
 from routes.auth_routes import auth_bp
@@ -26,6 +27,9 @@ def create_app():
     )
 
     db.init_app(app)
+    with app.app_context():
+        bootstrap_database()
+
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(post_bp, url_prefix="/api/posts")
 

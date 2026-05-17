@@ -1,30 +1,9 @@
 from flask import Blueprint, jsonify, request, session
-from sqlalchemy import text
 
 from extensions import db
 from models.post import Post
 from models.user import User
 from routes.auth_routes import admin_required
-
-# Avoid loading multi‑MB JSON `images` into sort memory (MySQL error 1038)
-_LIST_POSTS_SQL = text(
-    """
-    SELECT
-        id,
-        title,
-        `titleLabel` AS title_label,
-        `textLabel` AS text_label,
-        author_id,
-        created_at,
-        IFNULL(JSON_LENGTH(COALESCE(youtube_urls, JSON_ARRAY())), 0) AS youtube_count,
-        IFNULL(JSON_LENGTH(COALESCE(images, JSON_ARRAY())), 0) AS image_count,
-        JSON_UNQUOTE(
-            JSON_EXTRACT(COALESCE(images, JSON_ARRAY()), '$[0]')
-        ) AS cover_image
-    FROM posts
-    ORDER BY created_at DESC
-    """
-)
 
 post_bp = Blueprint("posts", __name__)
 
@@ -55,15 +34,18 @@ def _normalize_str_list(value):
 
 @post_bp.get("")
 def list_posts():
-    rows = db.session.execute(_LIST_POSTS_SQL).mappings().all()
-    posts = []
-    for row in rows:
-        d = dict(row)
-        ca = d.get("created_at")
-        if ca is not None:
-            d["created_at"] = ca.isoformat()
-        posts.append(d)
-    return jsonify({"posts": posts})
+    posts = (
+        Post.query.order_by(Post.created_at.desc())
+        .all()
+    )
+    return jsonify(
+        {
+            "posts": [
+                p.to_dict(include_body=False, include_media=False, list_summary=True)
+                for p in posts
+            ]
+        }
+    )
 
 
 @post_bp.get("/<int:post_id>")

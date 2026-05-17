@@ -1,6 +1,6 @@
 import json
 
-from sqlalchemy.sql import text
+from sqlalchemy import func
 
 from extensions import db
 
@@ -26,14 +26,14 @@ class Post(db.Model):
     title = db.Column(db.String(255), nullable=False)
     title_label = db.Column("titleLabel", db.String(255), nullable=False)
     text_label = db.Column("textLabel", db.String(255), nullable=False)
-    youtube_urls = db.Column(db.JSON, nullable=False, server_default=text("'[]'"))
-    images = db.Column(db.JSON, nullable=False, server_default=text("'[]'"))
+    youtube_urls = db.Column(db.JSON, nullable=False, default=list)
+    images = db.Column(db.JSON, nullable=False, default=list)
     body = db.Column(db.Text, nullable=False)
     author_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,
-        server_default=text("CURRENT_TIMESTAMP(6)"),
+        server_default=func.now(),
     )
 
     def to_dict(self, include_body=True, include_media=True, list_summary=False):
